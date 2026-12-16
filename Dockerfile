@@ -1,4 +1,4 @@
-FROM jlesage/baseimage-gui:debian-12-v4.11.3
+FROM jlesage/baseimage-gui:debian-12-v4.15.3
 
 # K3b is KDE's full CD/DVD/Blu-ray burning suite. It shells out to CLI backends:
 #   k3b            : the burning suite (GUI)

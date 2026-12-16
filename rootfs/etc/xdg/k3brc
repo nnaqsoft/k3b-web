@@ -1,0 +1,22 @@
+# System-wide K3b defaults (KDE config cascade: a user's /config/xdg/config/k3brc
+# overrides anything here, and nothing here is written into /config).
+#
+# K3b's External Audio Encoder plugin only ships commands for lame, flac and mppenc.
+# The image also bundles opusenc and wavpack, so register them here. Setting
+# "commands" replaces the plugin's built-in list, so Mp3 (Lame) and Flac are
+# repeated verbatim from K3b's defaults. Musepack is dropped (mppenc is not in
+# Debian).
+#
+# Entry format: name,extension,command[,swap][,wave]
+#   swap : byte-swap the PCM K3b pipes in. K3b already sends little-endian
+#          16-bit stereo 44.1 kHz, which is what every command below expects,
+#          so none of them use it (with it, the output is loud noise).
+#   wave : prepend a WAV header, for encoders that take WAV rather than raw PCM.
+# %t title, %a artist, %m album, %y year, %n track number, %c comment, %f output.
+
+[K3bExternalEncoderPlugin]
+commands=Mp3 (Lame),Flac,Opus,WavPack
+command_Mp3 (Lame)=Mp3 (Lame),mp3,lame -r --bitwidth 16 --little-endian -s 44.1 -h --tt %t --ta %a --tl %m --ty %y --tc %c --tn %n - %f
+command_Flac=Flac,flac,flac -V -o %f --force-raw-format --endian=little --channels=2 --sample-rate=44100 --sign=signed --bps=16 -T ARTIST=%a -T TITLE=%t -T TRACKNUMBER=%n -T DATE=%y -T ALBUM=%m -
+command_Opus=Opus,opus,opusenc --quiet --raw --raw-bits 16 --raw-rate 44100 --raw-chan 2 --raw-endianness 0 --title %t --artist %a --album %m --date %y --tracknumber %n - %f
+command_WavPack=WavPack,wv,wavpack -q -y -w Title=%t -w Artist=%a -w Album=%m -w Year=%y -w Track=%n - -o %f,wave

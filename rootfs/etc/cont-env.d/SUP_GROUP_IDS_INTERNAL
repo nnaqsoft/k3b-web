@@ -2,24 +2,48 @@
 #
 # /etc/cont-env.d/SUP_GROUP_IDS_INTERNAL  (must be executable)
 #
-# Emit a comma-separated list of GIDs that own any optical devices passed into
-# the container. The jlesage/baseimage-gui init system reads this file's stdout
-# and adds each GID as a supplementary group for the unprivileged "app" user, so
-# that user can read and write the burner without the image hardcoding a GID
-# (which varies per host: cdrom, optical, root, etc.).
+# Emit a comma-separated list of GIDs that own the OPTICAL devices passed into the
+# container. The jlesage/baseimage-gui init system reads this file's stdout and
+# adds each GID as a supplementary group for the unprivileged "app" user, so that
+# user can read and write the burner without the image hardcoding a GID (which
+# varies per host: cdrom, optical, etc.).
+#
+# Only optical devices count. Under --privileged (which drive detection needs)
+# Docker exposes EVERY host device, including the SCSI-generic nodes of the hard
+# disks, which are usually root:disk. Collecting the group of every /dev/sg* would
+# put the app user in "disk" and give the browser desktop raw read/write access to
+# the host's drives. So:
+#   - /dev/sr*, /dev/scd* and the cdrom/dvd links are optical by definition;
+#   - a /dev/sgN node counts only when the kernel reports SCSI peripheral type 5
+#     (CD/DVD) for it in /sys/class/scsi_generic/sgN/device/type;
+#   - GID 0 is never emitted (a root-group device must not make app a root member).
 #
 # Exit code 100 tells the base image to leave the variable unset, which is the
 # correct behaviour when no optical device is mapped (the web UI still serves;
 # burning simply is not possible until a device is present).
 #
+# SYSFS and DEV exist only so tests can point the script at a fake tree.
+SYSFS="${SYSFS:-/sys}"
+DEV="${DEV:-/dev}"
+
 gids=""
-for dev in /dev/sr* /dev/scd* /dev/sg* /dev/cdrom /dev/dvd /dev/cdrw /dev/dvdrw; do
-    [ -e "$dev" ] || continue
-    g="$(stat -c '%g' "$dev" 2>/dev/null)" || continue
+add_gid() {
+    g="$(stat -L -c '%g' "$1" 2>/dev/null)" || return 0
+    [ "$g" = 0 ] && return 0
     case ",$gids," in
         *",$g,"*) : ;;                       # already collected this GID
         *) gids="${gids:+$gids,}$g" ;;
     esac
+}
+
+for dev in "$DEV"/sr* "$DEV"/scd* "$DEV"/cdrom "$DEV"/dvd "$DEV"/cdrw "$DEV"/dvdrw; do
+    [ -e "$dev" ] && add_gid "$dev"
+done
+
+for dev in "$DEV"/sg*; do
+    [ -e "$dev" ] || continue
+    type="$(cat "$SYSFS/class/scsi_generic/${dev##*/}/device/type" 2>/dev/null)"
+    [ "$type" = 5 ] && add_gid "$dev"
 done
 
 [ -n "$gids" ] && printf '%s' "$gids" || exit 100

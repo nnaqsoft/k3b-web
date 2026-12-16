@@ -3,6 +3,8 @@
 **[K3b](https://apps.kde.org/k3b/)**, the full KDE CD / DVD / Blu-ray burning suite, in your
 web browser, served over noVNC. No client install: open port 5800 and point a browser at it.
 
+![K3b Web](https://raw.githubusercontent.com/spoisseroux/k3b-web/78274565b3f9d28a2957ef3851abfdba5a4a746c/images/docs/K3b.png)
+
 Source, issues, and full docs: **https://github.com/spoisseroux/k3b-web**
 
 > **Unofficial.** Not affiliated with or endorsed by the K3b / KDE projects. This image

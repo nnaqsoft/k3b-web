@@ -14,6 +14,9 @@ the full KDE optical-disc burning suite. No client install: put it on a headless
 a home server, an LXC with the drive passed through), open a port, and drive your burner
 from any browser on your network over [noVNC](https://novnc.com/).
 
+<!-- Full URLs pinned to a commit so the images also render on the Docker Hub mirror -->
+![K3b Web](https://raw.githubusercontent.com/spoisseroux/k3b-web/78274565b3f9d28a2957ef3851abfdba5a4a746c/images/docs/K3b.png)
+
 ## ⚠️ Disclaimer
 
 This project is not affiliated with, endorsed by, or officially supported by the
@@ -38,6 +41,19 @@ images. All trademarks and copyrights remain the property of their respective ow
   emoji) and a UTF-8 locale are baked in
 - **Dark mode available** - dark web UI and dark Qt theme with one variable
 - **Multi-arch** - `linux/amd64` and `linux/arm64`
+
+Drop audio files into a new **Audio CD** project and K3b fills in the CD-Text title and
+artist from their tags:
+
+![Audio CD project](https://raw.githubusercontent.com/spoisseroux/k3b-web/78274565b3f9d28a2957ef3851abfdba5a4a746c/images/docs/AudioCD.png)
+
+Every track's CD-Text, ISRC and message fields can be edited under **Properties**:
+
+![CD-Text track properties](https://raw.githubusercontent.com/spoisseroux/k3b-web/78274565b3f9d28a2957ef3851abfdba5a4a746c/images/docs/CDText.png)
+
+**Rip Audio CD** and an audio project's **Convert Tracks** share the same encoder list:
+
+![Encoder Filetype list](https://raw.githubusercontent.com/spoisseroux/k3b-web/78274565b3f9d28a2957ef3851abfdba5a4a746c/images/docs/Encoders.png)
 
 > 📌 **Note:** K3b copies and burns DVDs, but it does **not** transcode a video DVD into a
 > file (that is a HandBrake or MakeMKV job). Reading encrypted commercial DVDs also needs
@@ -194,6 +210,10 @@ theme:
 
 The value is read at container start, so recreate the container to change it
 (`docker compose up -d --force-recreate`). Your settings in `/config` are kept.
+
+| Default (light)                                 | `DARK_MODE=1`                             |
+| ----------------------------------------------- | ----------------------------------------- |
+| ![Light mode](https://raw.githubusercontent.com/spoisseroux/k3b-web/78274565b3f9d28a2957ef3851abfdba5a4a746c/images/docs/LightMode.png) | ![Dark mode](https://raw.githubusercontent.com/spoisseroux/k3b-web/78274565b3f9d28a2957ef3851abfdba5a4a746c/images/docs/K3b.png) |
 
 ## 🛡️ Security
 

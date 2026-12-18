@@ -32,7 +32,7 @@ Bundled components
    Source  : https://tracker.debian.org/pkg/cdrdao
    Upstream: https://cdrdao.sourceforge.net/
 
-4. cdrkit / wodim  (data-CD backend)
+4. cdrkit: wodim, genisoimage, icedax  (data-CD backend, ISO creation, ripping)
    License : GPL-2.0-only
    Source  : https://tracker.debian.org/pkg/cdrkit
 
@@ -43,6 +43,52 @@ Bundled components
 6. adwaita-qt  (Qt theme for dark mode)
    License : LGPL-2.1-or-later
    Source  : https://tracker.debian.org/pkg/adwaita-qt
+
+7. cdparanoia  (audio CD ripping engine)
+   License : GPL-2.0-or-later (tool), LGPL-2.1-or-later (libraries)
+   Source  : https://tracker.debian.org/pkg/cdparanoia
+
+8. libcdio-utils  (disc inspection tools)
+   License : GPL-3.0-or-later (some files GPL-2.0-or-later, docs GFDL-1.2)
+   Source  : https://tracker.debian.org/pkg/libcdio
+
+9. flac  (FLAC encoder)
+   License : GPL-2.0-or-later and LGPL-2.1-or-later
+   Source  : https://tracker.debian.org/pkg/flac
+
+10. lame  (MP3 encoder)
+   License : LGPL-2.0-or-later (some files GPL / zlib)
+   Source  : https://tracker.debian.org/pkg/lame
+
+11. vorbis-tools  (oggenc, Ogg Vorbis encoder)
+   License : GPL-2.0
+   Source  : https://tracker.debian.org/pkg/vorbis-tools
+
+12. opus-tools  (opusenc, Opus encoder)
+   License : BSD-2-Clause (some files BSD-3-Clause, LGPL-2.0-or-later, GPL-2.0)
+   Source  : https://tracker.debian.org/pkg/opus-tools
+
+13. wavpack  (WavPack encoder)
+   License : BSD-3-Clause (some files BSD-2-Clause)
+   Source  : https://tracker.debian.org/pkg/wavpack
+
+14. udisks2, udev (systemd), dbus  (drive detection stack)
+   License : udisks2 GPL-2.0-or-later / LGPL-2.0-or-later;
+             udev LGPL-2.1-or-later (some files GPL-2.0);
+             dbus GPL-2.0-or-later or AFL-2.1, libraries LGPL-2.1-or-later
+   Source  : https://tracker.debian.org/pkg/udisks2
+             https://tracker.debian.org/pkg/systemd
+             https://tracker.debian.org/pkg/dbus
+
+15. Noto fonts: fonts-noto-core, fonts-noto-cjk, fonts-noto-color-emoji
+   License : SIL Open Font License 1.1 (emoji tooling Apache-2.0)
+   Source  : https://tracker.debian.org/pkg/fonts-noto
+             https://tracker.debian.org/pkg/fonts-noto-cjk
+             https://tracker.debian.org/pkg/fonts-noto-color-emoji
+
+The licenses above summarise each package's Debian copyright file. The complete,
+authoritative terms for every package in the image, including dependencies not
+listed here, are in /usr/share/doc/<package>/copyright inside the image.
 
 
 Source availability

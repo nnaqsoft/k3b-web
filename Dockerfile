@@ -1,4 +1,4 @@
-FROM jlesage/baseimage-gui:debian-12-v4.11.3
+FROM jlesage/baseimage-gui:debian-12-v4.15.3
 
 # K3b is KDE's full CD/DVD/Blu-ray burning suite. It shells out to CLI backends:
 #   k3b            : the burning suite (GUI)
@@ -8,8 +8,11 @@ FROM jlesage/baseimage-gui:debian-12-v4.11.3
 #   genisoimage    : mkisofs ISO image creation
 #   cdparanoia     : audio CD ripping engine
 #   icedax / libcdio-utils : alternate ripping and disc-inspection paths
-# Audio encoders K3b auto-detects on PATH for its rip "Filetype" list:
+# Audio encoders for K3b's rip / Convert Tracks "Filetype" list:
 #   flac, lame (MP3), vorbis-tools (oggenc), opus-tools (opusenc), wavpack
+#   K3b does NOT discover these on PATH: its External Audio Encoder plugin only
+#   ships commands for lame, flac and mppenc. Opus and WavPack are registered in
+#   rootfs/etc/xdg/k3brc, which also repeats the lame and flac defaults.
 #   (faac/AAC lives in Debian non-free, so it is intentionally left out)
 # Theming / session helpers:
 #   adwaita-qt     : Qt theme so DARK_MODE=1 styles the K3b UI

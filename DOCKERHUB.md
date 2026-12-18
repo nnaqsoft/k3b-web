@@ -23,8 +23,8 @@ from any browser on your network.
 - **Burn data CDs, DVDs (single and dual-layer), and Blu-ray**, plus ISO images, disc
   copies, multisession, and bootable discs.
 - **Rip audio CDs** with online (CDDB) track-name lookup and built-in encoders: **FLAC,
-  MP3 (LAME), Ogg Vorbis, Opus, WavPack, and WAVE**. The encoder CLIs are baked in, so they
-  appear in K3b's rip "Filetype" list automatically.
+  MP3 (LAME), Ogg Vorbis, Opus, WavPack, and WAVE**. The encoder CLIs are baked in and
+  registered with K3b, so all six appear in the rip and Convert Tracks "Filetype" list.
 - **Blank and format** rewritable media (CD-RW, DVD-RW), and verify writes.
 
 K3b copies and burns DVDs but does **not** transcode video DVDs to files (that is a
@@ -91,8 +91,10 @@ and `udisksd` at boot so K3b can enumerate the drive, and udev needs the privile
 `/sys`. Without it the web UI still serves but no drive appears. To scope down, the minimum
 is `--cap-add SYS_ADMIN` plus the device (and often `--cap-add SYS_RAWIO` for raw SCSI).
 
-Device **group permissions** are detected and applied automatically. If autodetection ever
-fails, set `-e SUP_GROUP_IDS=<gid>` (the owning GID from `ls -ln /dev/sr0`).
+Device **group permissions** are detected and applied automatically, for optical devices
+only: the host disks' groups (usually `disk`) are never given to the app user, even under
+`--privileged`. If autodetection ever fails, set `-e SUP_GROUP_IDS=<gid>` (the owning GID
+from `ls -ln /dev/sr0`).
 
 The image ships `wodim` and `cdrdao` **setuid root** (mode `4711`) so they can lock their
 burn buffer in RAM; otherwise burns fail with `Cannot raise RLIMIT_MEMLOCK`. This is exactly
@@ -109,7 +111,6 @@ base image. Most relevant here:
 | `DARK_MODE=1` | Dark web UI and dark Qt theme for K3b. |
 | `ENABLE_CJK_FONT` | Not required: the Noto family (Latin, Cyrillic, Greek, Arabic, Hebrew, Indic, CJK, emoji) and a UTF-8 locale are baked in, so any-script metadata and filenames render. |
 | `WEB_FILE_MANAGER=1` | Browse `/storage` from the browser. |
-| `WEB_AUDIO=1` | Stream app audio to the browser, to preview tracks. |
 | `SUP_GROUP_IDS` | Manual device-group fallback. |
 | `TZ`, `LANG` | Timezone and locale. Charset defaults to `C.UTF-8`. |
 | `SECURE_CONNECTION=1`, `VNC_PASSWORD`, `WEB_AUTHENTICATION=1` | Hardening for exposed deployments. |

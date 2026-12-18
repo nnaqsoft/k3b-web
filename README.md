@@ -53,7 +53,7 @@ Every track's CD-Text, ISRC and message fields can be edited under **Properties*
 
 **Rip Audio CD** and an audio project's **Convert Tracks** share the same encoder list:
 
-![Encoder Filetype list](https://raw.githubusercontent.com/spoisseroux/k3b-web/78274565b3f9d28a2957ef3851abfdba5a4a746c/images/docs/Encoders.png)
+![Encoder Filetype list](https://raw.githubusercontent.com/spoisseroux/k3b-web/94fc03372dd62a9171c41e67358955e45b429d8d/images/docs/Encoders.png)
 
 > 📌 **Note:** K3b copies and burns DVDs, but it does **not** transcode a video DVD into a
 > file (that is a HandBrake or MakeMKV job). Reading encrypted commercial DVDs also needs
@@ -152,6 +152,11 @@ The app runs as an unprivileged user. On the host the device node belongs to som
 [`SUP_GROUP_IDS_INTERNAL`](rootfs/etc/cont-env.d/SUP_GROUP_IDS_INTERNAL) detects the GIDs
 owning any mapped optical devices and adds them to the app user.
 
+Only optical devices count: `/dev/srN`, and `/dev/sgN` nodes the kernel reports as CD/DVD
+(SCSI type 5). Under `--privileged` the container also sees the host's disks, and their
+groups (usually `disk`) are deliberately never added, so the browser desktop gets no raw
+access to them. A device owned by group 0 is skipped too.
+
 If autodetection ever fails, set it yourself:
 
 ```bash
@@ -184,7 +189,6 @@ base image (see its docs for the full list). The most useful here:
 | `USER_ID` / `GROUP_ID` | UID/GID the app runs as (default `1000`). Match the owner of your source files.     |
 | `DARK_MODE=1`          | Dark web UI and dark Qt theme for K3b.                                              |
 | `WEB_FILE_MANAGER=1`   | Browser-based file manager, handy for inspecting `/storage`.                        |
-| `WEB_AUDIO=1`          | Stream app audio to the browser to preview tracks.                                  |
 | `SUP_GROUP_IDS`        | Manual fallback for optical-device group access.                                    |
 | `TZ`, `LANG`           | Timezone and locale. The charset defaults to UTF-8.                                 |
 | `SECURE_CONNECTION=1`  | Serve the UI over HTTPS.                                                            |

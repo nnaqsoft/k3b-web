@@ -12,7 +12,7 @@ services:
     container_name: k3b
     # Required for K3b to detect the drive: it lists drives via udisks2/udev, and
     # the in-container udev daemon needs to write to /sys and the udev database.
-    # See the README "Drive detection requires elevated privileges" section.
+    # See the README "Why --privileged?" section.
     privileged: true
     ports:
       - "5800:5800"                  # open http://<host>:5800 in a browser

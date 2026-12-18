@@ -6,3 +6,5 @@ NOTICE
 docker-compose*.yml
 config/
 music/
+storage/
+images/
